@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #050b16;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(14, 116, 144, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(30, 64, 175, 0.12), transparent 55%),
+    linear-gradient(180deg, #060d19 0%, #050b16 100%);
+  color: #e2e8f0;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #071120;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b3552;
+  border-radius: 999px;
+  border: 2px solid #071120;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #24486e;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.06] bg-night-850/80 shadow-panel backdrop-blur-sm;
+  }
+  .card-hover {
+    @apply transition-colors duration-200 hover:border-accent-400/20;
+  }
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500;
+  }
+  .field-label {
+    @apply text-xs font-medium text-slate-400;
+  }
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-night-900/80 px-3 py-2 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-accent-400/60 focus:ring-2 focus:ring-accent-400/10;
+  }
+  .table-head {
+    @apply text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500;
+  }
+  .table-cell {
+    @apply border-t border-white/5 px-4 py-3 text-sm text-slate-300;
+  }
+}
+
+.recharts-default-tooltip {
+  background: #0a1628 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

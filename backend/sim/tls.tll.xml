@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tlLogics>
+    <tlLogic id="tl0" type="static" programID="fixed" offset="0">
+        <phase duration="32" state="gGGGgGGGrrrrrrrr" name="NS_GREEN"/>
+        <phase duration="4"  state="yyyyyyyyrrrrrrrr" name="NS_YELLOW"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr" name="ALL_RED_1"/>
+        <phase duration="32" state="rrrrrrrrgGGGgGGG" name="EW_GREEN"/>
+        <phase duration="4"  state="rrrrrrrryyyyyyyy" name="EW_YELLOW"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr" name="ALL_RED_2"/>
+    </tlLogic>
+</tlLogics>

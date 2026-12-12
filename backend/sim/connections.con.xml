@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections>
+    <!-- North approach: lane 0 right, lane 1 left -->
+    <connection from="N2C" to="C2E" fromLane="1" toLane="0" tl="tl0" linkIndex="0"/>
+    <connection from="N2C" to="C2S" fromLane="0" toLane="1" tl="tl0" linkIndex="1"/>
+    <connection from="N2C" to="C2S" fromLane="1" toLane="0" tl="tl0" linkIndex="2"/>
+    <connection from="N2C" to="C2W" fromLane="0" toLane="0" tl="tl0" linkIndex="3"/>
+    <!-- South approach -->
+    <connection from="S2C" to="C2W" fromLane="1" toLane="0" tl="tl0" linkIndex="4"/>
+    <connection from="S2C" to="C2N" fromLane="0" toLane="1" tl="tl0" linkIndex="5"/>
+    <connection from="S2C" to="C2N" fromLane="1" toLane="0" tl="tl0" linkIndex="6"/>
+    <connection from="S2C" to="C2E" fromLane="0" toLane="0" tl="tl0" linkIndex="7"/>
+    <!-- East approach -->
+    <connection from="E2C" to="C2S" fromLane="1" toLane="0" tl="tl0" linkIndex="8"/>
+    <connection from="E2C" to="C2W" fromLane="0" toLane="1" tl="tl0" linkIndex="9"/>
+    <connection from="E2C" to="C2W" fromLane="1" toLane="0" tl="tl0" linkIndex="10"/>
+    <connection from="E2C" to="C2N" fromLane="0" toLane="0" tl="tl0" linkIndex="11"/>
+    <!-- West approach -->
+    <connection from="W2C" to="C2N" fromLane="1" toLane="0" tl="tl0" linkIndex="12"/>
+    <connection from="W2C" to="C2E" fromLane="0" toLane="1" tl="tl0" linkIndex="13"/>
+    <connection from="W2C" to="C2E" fromLane="1" toLane="0" tl="tl0" linkIndex="14"/>
+    <connection from="W2C" to="C2S" fromLane="0" toLane="0" tl="tl0" linkIndex="15"/>
+</connections>
