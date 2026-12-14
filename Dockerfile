@@ -18,7 +18,9 @@ ENV SUMO_HOME=/usr/share/sumo \
     MALLOC_ARENA_MAX=2
 WORKDIR /app
 COPY backend/requirements.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+# CPU-only torch: much smaller and lighter in memory than the default CUDA build.
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch \
+    && pip install --no-cache-dir -r requirements.txt
 COPY backend/ ./backend/
 COPY --from=web /web/dist ./frontend/dist
 RUN mkdir -p backend/data backend/models
