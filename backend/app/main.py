@@ -11,7 +11,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
-from starlette.responses import Response
+from starlette.responses import FileResponse, Response
 
 from app.api.routes import router
 from app.core.config import BASE_DIR, CORS_ORIGINS, SUMO_BINARY
@@ -88,8 +88,11 @@ app.add_middleware(CorsMiddleware, allowed_origins=CORS_ORIGINS)
 app.include_router(router)
 
 
-@app.get("/")
-def root() -> dict:
+@app.get("/", include_in_schema=False)
+def root():
+    index = FRONTEND_DIST / "index.html"
+    if index.is_file():
+        return FileResponse(index)
     return {
         "name": "Traffic Signal Optimization API",
         "docs": "/docs",

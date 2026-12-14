@@ -10,6 +10,9 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
+# One thread keeps the memory use low on small hosts (for example a 512 MB plan).
+torch.set_num_threads(1)
+
 STATE_DIM = 6
 ACTION_DIM = 3
 
