@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 import asyncio
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api.routes import router
-from app.core.config import CORS_ORIGINS, SUMO_BINARY
+from app.core.config import BASE_DIR, CORS_ORIGINS, SUMO_BINARY
 from app.db.database import init_db
 from app.services.registry import hub, simulation, training
 
@@ -44,6 +48,27 @@ def root() -> dict:
         "docs": "/docs",
         "sumo_available": SUMO_BINARY is not None,
     }
+
+
+FRONTEND_DIST = Path(
+    os.getenv("FRONTEND_DIST", str(BASE_DIR.parent / "frontend" / "dist"))
+).resolve()
+
+
+class SpaStaticFiles(StaticFiles):
+    """Serve the built dashboard and fall back to index.html for client routes."""
+
+    async def get_response(self, path: str, scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            if exc.status_code == 404:
+                return await super().get_response("index.html", scope)
+            raise
+
+
+if FRONTEND_DIST.is_dir():
+    app.mount("/", SpaStaticFiles(directory=FRONTEND_DIST, html=True), name="dashboard")
 
 
 @app.websocket("/ws")

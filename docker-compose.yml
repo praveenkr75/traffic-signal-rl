@@ -1,0 +1,14 @@
+services:
+  dashboard:
+    build: .
+    image: traffic-signal-rl
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/backend/data/traffic.db
+      FRONTEND_DIST: /app/frontend/dist
+      SUMO_HOME: /usr/share/sumo
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./backend/models:/app/backend/models
+    restart: unless-stopped
