@@ -1,0 +1,15 @@
+# Render blueprint: one web service from the repo Dockerfile.
+# Render sets PORT; the Dockerfile CMD listens on it.
+services:
+  - type: web
+    name: traffic-signal-rl
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/backend/data/traffic.db
+      # Free plan has no persistent disk, so the SQLite file and the saved model
+      # are lost on every redeploy or restart. Add a paid disk to keep them.

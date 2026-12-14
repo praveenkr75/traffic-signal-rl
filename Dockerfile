@@ -20,4 +20,4 @@ COPY backend/ ./backend/
 COPY --from=web /web/dist ./frontend/dist
 RUN mkdir -p backend/data backend/models
 EXPOSE 8000
-CMD ["python", "-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8000}"]
